@@ -1,0 +1,21 @@
+# Allow only build instructions, locked dependencies, and runtime source/assets.
+# Excludes Git, virtualenvs, tests, uploads, docs, credentials and local artifacts.
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!requirements.lock.txt
+!app.py
+!templates/
+!templates/**
+!static/
+!static/**
+
+# Do not send accidental secrets/caches placed inside the asset directories.
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/__pycache__/
+**/*.py[cod]
+**/*.log

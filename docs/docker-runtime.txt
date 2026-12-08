@@ -1,0 +1,17 @@
+127.0.0.1 - - [02/Dec/2026:10:46:37 +0000] "GET /health HTTP/1.1" 200 16 "-" "Python-urllib/3.13"
+172.17.0.1 - - [02/Dec/2026:10:47:07 +0000] "GET /health HTTP/1.1" 200 16 "-" "Python-urllib/3.13"
+172.17.0.1 - - [02/Dec/2026:10:47:07 +0000] "GET / HTTP/1.1" 200 5995 "-" "Python-urllib/3.13"
+172.17.0.1 - - [02/Dec/2026:10:47:07 +0000] "GET /static/style.css HTTP/1.1" 200 0 "-" "Python-urllib/3.13"
+172.17.0.1 - - [02/Dec/2026:10:47:07 +0000] "GET /static/app.js HTTP/1.1" 200 0 "-" "Python-urllib/3.13"
+172.17.0.1 - - [02/Dec/2026:10:47:07 +0000] "POST /api/process HTTP/1.1" 200 4886 "-" "Python-urllib/3.13"
+172.17.0.1 - - [02/Dec/2026:10:47:07 +0000] "POST /api/process HTTP/1.1" 200 9826 "-" "Python-urllib/3.13"
+127.0.0.1 - - [02/Dec/2026:10:47:07 +0000] "GET /health HTTP/1.1" 200 16 "-" "Python-urllib/3.13"
+172.17.0.1 - - [02/Dec/2026:10:47:07 +0000] "POST /api/process HTTP/1.1" 200 3548 "-" "Python-urllib/3.13"
+172.17.0.1 - - [02/Dec/2026:10:47:07 +0000] "POST /api/process HTTP/1.1" 200 5069 "-" "Python-urllib/3.13"
+172.17.0.1 - - [02/Dec/2026:10:47:07 +0000] "POST /api/process HTTP/1.1" 200 15033 "-" "Python-urllib/3.13"
+172.17.0.1 - - [02/Dec/2026:10:47:07 +0000] "POST /api/process HTTP/1.1" 200 2066 "-" "Python-urllib/3.13"
+172.17.0.1 - - [02/Dec/2026:10:47:07 +0000] "POST /api/process HTTP/1.1" 400 178 "-" "Python-urllib/3.13"
+[2026-12-02 10:46:32 +0000] [1] [INFO] Starting gunicorn 23.0.0
+[2026-12-02 10:46:32 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+[2026-12-02 10:46:32 +0000] [1] [INFO] Using worker: sync
+[2026-12-02 10:46:32 +0000] [7] [INFO] Booting worker with pid: 7

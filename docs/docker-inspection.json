@@ -1,0 +1,91 @@
+{
+    "captured_at":  "2026-12-02T18:48:06.6465637+08:00",
+    "image":  {
+                  "tag":  "light-image-tool:local",
+                  "id":  "sha256:ca139e1c4c98229d960427529316d4bf8853972a6b90b0496efd64004b5d2364",
+                  "inspect_size_bytes":  52575549,
+                  "os":  "linux",
+                  "architecture":  "amd64",
+                  "user":  "10001:10001",
+                  "command":  [
+                                  "gunicorn",
+                                  "--bind",
+                                  "0.0.0.0:8080",
+                                  "--workers",
+                                  "1",
+                                  "--threads",
+                                  "1",
+                                  "--timeout",
+                                  "60",
+                                  "--worker-tmp-dir",
+                                  "/dev/shm",
+                                  "--access-logfile",
+                                  "-",
+                                  "--error-logfile",
+                                  "-",
+                                  "app:app"
+                              ],
+                  "healthcheck":  {
+                                      "Test":  [
+                                                   "CMD",
+                                                   "python",
+                                                   "-c",
+                                                   "import json, urllib.request; response = urllib.request.urlopen(\u0027http://127.0.0.1:8080/health\u0027, timeout=3); assert response.status == 200 and json.load(response) == {\u0027status\u0027: \u0027ok\u0027}"
+                                               ],
+                                      "Interval":  30000000000,
+                                      "Timeout":  5000000000,
+                                      "StartPeriod":  15000000000,
+                                      "Retries":  3
+                                  }
+              },
+    "container":  {
+                      "id":  "1c9e39c46fa327dd351bf5248f7448c48db92669bee6841191598829ad50e551",
+                      "name":  "/light-image-tool",
+                      "state":  "running",
+                      "health":  {
+                                     "Status":  "healthy",
+                                     "FailingStreak":  0,
+                                     "Log":  [
+                                                 {
+                                                     "Start":  "2026-12-02T10:46:37.025674521Z",
+                                                     "End":  "2026-12-02T10:46:37.387866112Z",
+                                                     "ExitCode":  0,
+                                                     "Output":  ""
+                                                 },
+                                                 {
+                                                     "Start":  "2026-12-02T10:47:07.269055333Z",
+                                                     "End":  "2026-12-02T10:47:07.584043073Z",
+                                                     "ExitCode":  0,
+                                                     "Output":  ""
+                                                 },
+                                                 {
+                                                     "Start":  "2026-12-02T10:47:37.708839262Z",
+                                                     "End":  "2026-12-02T10:47:38.111576434Z",
+                                                     "ExitCode":  0,
+                                                     "Output":  ""
+                                                 }
+                                             ]
+                                 },
+                      "memory_limit_bytes":  1073741824,
+                      "ports":  {
+                                    "8080/tcp":  [
+                                                     {
+                                                         "HostIp":  "127.0.0.1",
+                                                         "HostPort":  "18080"
+                                                     }
+                                                 ]
+                                },
+                      "oom_killed":  false
+                  },
+    "stats":  {
+                  "BlockIO":  "0B / 0B",
+                  "CPUPerc":  "0.02%",
+                  "Container":  "light-image-tool",
+                  "ID":  "1c9e39c46fa3",
+                  "MemPerc":  "4.31%",
+                  "MemUsage":  "44.15MiB / 1GiB",
+                  "Name":  "light-image-tool",
+                  "NetIO":  "101kB / 79kB",
+                  "PIDs":  "2"
+              }
+}

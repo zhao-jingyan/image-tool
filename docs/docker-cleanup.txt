@@ -1,0 +1,5 @@
+light-image-tool
+Status=exited ExitCode=0 OOMKilled=false
+light-image-tool
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+light-image-tool:local ID=ca139e1c4c98 SIZE=214MB

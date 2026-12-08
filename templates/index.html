@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="轻图工坊：轻松缩放、转换和压缩 JPG、PNG 图片。">
+  <title>轻图工坊 · 让每一张图，恰到好处</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/" aria-label="轻图工坊首页"><span class="brand-mark" aria-hidden="true">◈</span>轻图工坊<span class="brand-en">IMAGE STUDIO</span></a><span class="header-note">为图片减负，为灵感留白。</span></header>
+  <main>
+    <section class="intro"><span class="eyebrow">小工具，大有用处</span><h1>让每一张图，<span>恰到好处。</span></h1><p>调整尺寸、转换格式、优化体积。一处完成，轻松下载。</p></section>
+    <form id="process-form" class="workspace">
+      <section class="card upload-panel" aria-labelledby="upload-title">
+        <div class="section-heading"><div><h2 id="upload-title">上传图片</h2><p>从一张好图片开始</p></div><span class="pill">JPG / PNG</span></div>
+        <label id="drop-zone" class="drop-zone" for="image-input">
+          <input id="image-input" name="image" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-describedby="upload-hint">
+          <span class="upload-icon" aria-hidden="true">＋</span><strong>点击选择，或拖拽图片到这里</strong><span id="upload-hint">单张不超过 10 MiB · 最高 2000 万像素</span><span class="choose-button">选择图片</span>
+        </label>
+        <div id="selected-file" class="selected-file" hidden><span class="file-icon" aria-hidden="true">▧</span><div><strong id="file-name"></strong><span id="file-info"></span></div><button id="remove-file" type="button" class="icon-button" aria-label="移除当前图片">×</button></div>
+        <div class="privacy-note"><span aria-hidden="true">◇</span><p>仅在本次请求中处理，服务器不保存图片。</p></div>
+      </section>
+      <section class="card settings-panel" aria-labelledby="settings-title">
+        <div class="section-heading"><div><h2 id="settings-title">处理设置</h2><p>给图片一个合适的尺寸</p></div><span class="settings-icon" aria-hidden="true">☷</span></div>
+        <fieldset id="settings-fields">
+          <legend class="sr-only">尺寸、格式与质量</legend>
+          <div class="field-heading"><span>最大尺寸</span><span class="muted">等比例缩放，不放大</span></div>
+          <div class="dimension-fields"><label for="max-width">宽度 <span class="input-wrap"><input id="max-width" name="max_width" type="number" min="1" max="4096" step="1" value="1920" required><span>px</span></span></label><span class="times" aria-hidden="true">×</span><label for="max-height">高度 <span class="input-wrap"><input id="max-height" name="max_height" type="number" min="1" max="4096" step="1" value="1080" required><span>px</span></span></label></div>
+          <fieldset class="format-field"><legend>输出格式</legend><div class="format-options"><label><input type="radio" name="format" value="jpeg" checked><span>JPEG<small>通用兼容</small></span></label><label><input type="radio" name="format" value="png"><span>PNG<small>无损透明</small></span></label><label><input type="radio" name="format" value="webp"><span>WebP<small>轻巧高效</small></span></label></div></fieldset>
+          <div class="quality-heading"><label for="quality">输出质量</label><output id="quality-value" for="quality">80%</output></div>
+          <input id="quality" name="quality" type="range" min="10" max="95" value="80">
+          <div class="range-labels"><span>体积更小</span><span>细节更多</span></div><p id="quality-hint" class="quality-hint">在文件大小与清晰度之间，找到平衡。</p>
+        </fieldset>
+        <button id="process-button" type="submit" class="primary-button" disabled><span class="button-symbol" aria-hidden="true">✦</span><span id="process-label">开始处理</span></button>
+      </section>
+    </form>
+    <div id="message" class="message" role="alert" hidden></div>
+    <section class="results-section" aria-labelledby="results-title" aria-busy="false">
+      <div class="results-heading"><div><h2 id="results-title">前后对比</h2><p id="result-status" role="status" aria-live="polite">上传图片，预览你的创作。</p></div><a id="download-button" class="download-button" hidden>下载图片</a></div>
+      <div class="preview-grid">
+        <article class="card preview-card"><div class="preview-title"><h3>原始图片</h3><span id="original-format" class="badge">待上传</span></div><div class="preview-stage" id="original-stage"><div id="original-placeholder" class="placeholder"><span aria-hidden="true">▧</span><p>你的图片会显示在这里</p></div><img id="original-preview" alt="原始图片预览" hidden></div><div id="original-meta" class="preview-meta">保留每一份原始灵感</div></article>
+        <article class="card preview-card"><div class="preview-title"><h3>处理后图片</h3><span id="result-format" class="badge">待处理</span></div><div class="preview-stage" id="result-stage"><div id="result-placeholder" class="placeholder"><span aria-hidden="true">✧</span><p>准备好后，点击「开始处理」</p></div><img id="result-preview" alt="处理后图片预览" hidden></div><div id="result-meta" class="preview-meta">更合适的尺寸，更多种可能</div></article>
+      </div>
+    </section>
+    <div class="feature-notes"><span>✓ 等比例缩放</span><span>✓ 三种格式可选</span><span>✓ 无需注册，即用即走</span></div>
+  </main>
+  <footer><span>◈ 轻图工坊</span><span>让图片处理，轻一点。</span></footer>
+</body>
+</html>

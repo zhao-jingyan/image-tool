@@ -1,0 +1,7 @@
+PASS PNG -> JPEG | 960x640 -> 300x200 | 8627 -> 4886 bytes (-43.4%)
+PASS PNG -> PNG | 960x640 -> 300x200 | 8627 -> 9826 bytes (+13.9%)
+PASS PNG -> WEBP | 960x640 -> 300x200 | 8627 -> 3548 bytes (-58.9%)
+PASS JPEG -> JPEG | 960x640 -> 300x200 | 20618 -> 5069 bytes (-75.4%)
+PASS JPEG -> PNG | 960x640 -> 300x200 | 20618 -> 15033 bytes (-27.1%)
+PASS JPEG -> WEBP | 960x640 -> 300x200 | 20618 -> 2066 bytes (-90.0%)
+PASS health, page, assets, 6 real HTTP conversions, invalid image
