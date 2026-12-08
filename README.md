@@ -204,20 +204,21 @@ docker ps -a --filter 'name=light-image-tool'
 
 `--memory 1g` 是容器总内存上限，`docker stats` 是采样快照，并非峰值内存或性能压测。当前未实现请求限流。对大图片或高并发负载，需进一步测量和调整 worker、超时及内存。
 
-## AWS 云部署
+## AWS 云部署（当前已暂停）
 
-应用已完成 AWS 展示环境部署：
+应用已完成 AWS 展示环境部署，并在 2026-12-09 停止运行时资源以避免继续计费：
 
+- 当前状态：已暂停，ECS、ALB、NAT Gateway、VPC、Route 53、ACM 和 ECR 已清理
 - Region：`ap-southeast-2`
-- 镜像：`linux/amd64`，已推送到 ECR 和 Docker Hub
+- 镜像：`linux/amd64`，Docker Hub 镜像仍保留
 - 运行：ECS Fargate，最低 4 个任务，最高自动扩到 8 个
 - 入口：Application Load Balancer + Route 53
-- 域名：`image.lonelycat.me`
+- 历史域名：`image.lonelycat.me`，域名注册仍有效
 - HTTPS：ACM 证书已签发，HTTP 自动跳转 HTTPS
 - 健康检查：`/health`
-- 公网地址：<https://image.lonelycat.me>
+- 历史公网地址：<https://image.lonelycat.me>
 
-完整的目标任务、CLI 部署命令、资源状态、运行验收和截图见
+需要恢复时，可按文档重新创建 CloudFormation 栈、ACM 证书和 Route 53 托管区。完整的目标任务、CLI 部署命令、资源状态、运行验收和截图见
 [AWS 部署交付文档](./docs/aws-demo-delivery.md)。
 
 四个实例的请求分发、CPU 扩容和自动缩容实验见
